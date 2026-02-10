@@ -1,7 +1,7 @@
 import copy
 import pytest
 
-from solution import scoped_changes
+from baseline import scoped_changes
 
 
 def test_basic_added_file():
