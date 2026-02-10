@@ -1,0 +1,95 @@
+Scoped Change Detection
+
+You are given two unordered collections of file paths representing the state of
+a project before and after a change, along with a list of ignore rules.
+
+Your task is to identify which file paths are newly added and considered
+"in scope" according to the rules below.
+
+--------------------------------------------------------------------
+
+Function Definition
+
+You must implement the following function:
+
+    def scoped_changes(before: list[str], after: list[str], ignore: list[str]) -> list[str]:
+
+--------------------------------------------------------------------
+
+Input Definitions
+
+- before:
+  A list of strings representing file paths that existed before the change.
+
+- after:
+  A list of strings representing file paths that exist after the change.
+
+- ignore:
+  A list of strings representing path prefixes. Any file path that starts with
+  one of these prefixes is considered ignored.
+
+All inputs are provided directly as function arguments.
+No filesystem access is required or allowed.
+
+--------------------------------------------------------------------
+
+Required Output
+
+The function must return a list of file paths that meet ALL of the following
+conditions:
+
+1. The file path appears in the "after" list but does NOT appear in the
+   "before" list.
+
+2. The file path does NOT start with any of the prefixes in the "ignore" list.
+
+3. Each qualifying file path appears at most once in the output, even if it
+   appears multiple times in the input.
+
+4. The output list is sorted in lexicographical (string) order.
+
+--------------------------------------------------------------------
+
+Behavioral Guarantees and Constraints
+
+- Input lists may be empty.
+- Input lists may contain duplicate file paths.
+- Input lists may appear in any order.
+- The function must not depend on input ordering.
+- The function must not mutate any of its input arguments.
+- If no file paths satisfy the required conditions, the function must return
+  an empty list.
+
+--------------------------------------------------------------------
+
+Ignore Rule Semantics
+
+- Ignore rules apply strictly as PREFIX matches.
+- A file path is ignored if and only if it starts with an ignore prefix.
+- Ignore rules must NOT be applied as substring or pattern matches.
+
+Example:
+    ignore = ["docs/"]
+
+    "docs/readme.md"     -> ignored
+    "src/docs_tool.py"   -> NOT ignored
+
+--------------------------------------------------------------------
+
+Example
+
+Input:
+    before = ["src/a.py", "src/b.py"]
+    after = ["src/a.py", "src/b.py", "src/c.py"]
+    ignore = []
+
+Output:
+    ["src/c.py"]
+
+--------------------------------------------------------------------
+
+Notes
+
+- File paths should be treated as opaque strings.
+- No assumptions should be made about filesystem structure.
+- The function should be deterministic for the same inputs.
